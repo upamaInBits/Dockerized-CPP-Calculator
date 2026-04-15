@@ -29,4 +29,4 @@ The goal of this project was to demonstrate how to package and run a compiled C+
 ## How to Build
 
 ```bash
-docker build -t cpp-calculator .
+docker build -t cpp-calculator 
