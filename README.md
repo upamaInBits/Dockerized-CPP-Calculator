@@ -1,32 +1,103 @@
 # Dockerized C++ Calculator
 
-This project is a simple calculator application written in C++ and containerized using Docker.
+This project demonstrates how to build and run a simple C++ calculator application inside a Docker container.
+
+---
 
 ## Overview
 
-The program takes an operator and two numbers as input, then performs a basic arithmetic operation:
+The application is a basic command-line calculator written in C++. It performs arithmetic operations based on user input.
 
-- Addition (+)
-- Subtraction (-)
-- Multiplication (*)
-- Division (/)
+Supported operations:
 
-The goal of this project was to demonstrate how to package and run a compiled C++ application inside a Docker container.
+* Addition (+)
+* Subtraction (-)
+* Multiplication (*)
+* Division (/)
 
-## Files
+The main goal of this project is to demonstrate how to containerize a compiled C++ application using Docker.
 
-- `Source.cpp` - C++ source code for the calculator
-- `Dockerfile` - Docker configuration used to build and run the application
+---
 
-## What I Did
+## Technologies Used
 
-- Wrote a simple calculator program in C++
-- Created a Dockerfile using a GCC base image
-- Built the Docker image from the command line
-- Ran the calculator inside a Docker container
-- Verified the container execution in Docker Desktop
+* C++
+* Docker
+* GCC (GNU Compiler Collection)
 
-## How to Build
+---
+
+## Project Structure
+
+```
+dockerized-cpp-calculator/
+├── Source.cpp
+├── Dockerfile
+└── README.md
+```
+
+---
+
+## How to Run This Project
+
+### 1. Install Docker
+
+Make sure Docker Desktop is installed and running.
+
+Download: https://www.docker.com/products/docker-desktop
+
+---
+
+### 2. Clone the Repository
 
 ```bash
-docker build -t cpp-calculator 
+git clone https://github.com/YOUR_USERNAME/dockerized-cpp-calculator.git
+cd dockerized-cpp-calculator
+```
+
+---
+
+### 3. Build Docker Image
+
+```bash
+docker build -t cpp-calculator .
+```
+
+---
+
+### 4. Run the Container
+
+```bash
+docker run -it cpp-calculator
+```
+
+---
+
+### 5. Use the Calculator
+
+Follow the prompts in the terminal:
+
+```
+Enter operator (+, -, *, /): +
+Enter first number: 2
+Enter second number: 4
+2 + 4 = 6
+```
+
+---
+
+## What Happens Behind the Scenes
+
+* Docker pulls a GCC base image
+* Copies your C++ source code into the container
+* Compiles the program using `g++`
+* Runs the compiled executable inside the container
+
+---
+
+## Key Learning
+
+* Writing a Dockerfile
+* Building Docker images
+* Running containers interactively
+* Containerizing a compiled application
